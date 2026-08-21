@@ -218,9 +218,9 @@ def home():
 
     answer = ""
 
-if request.method == "POST":
+if request.method ="POST"
 
-question = request.form.get("question", "").strip
+question = request.form.get("question".strip
 
  if question:
 
