@@ -267,10 +267,12 @@ Do not claim that something is guaranteed to make money.
 
                 answer = response.output_text
 
-            except Exception:
-                answer = (
-                    "BusinessAI is not connected to the AI service yet. "
-                    "Please check your API key and installation."
+            except Exception as e:
+    answer = f"BusinessAI error: {e}"
+
+            
+            
+                
                 )
 
     return render_template_string(
