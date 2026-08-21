@@ -127,7 +127,7 @@ PAGE = """
             margin: 8px 0;
             background: #f9fafb;
             border-radius: 8px;
-        }
+        
 
         @media (max-width: 600px) {
             .tools {
@@ -221,13 +221,13 @@ def home():
 
     if request.method == "POST":
 
-        question = request.form.get("question", "").strip()
+        question = request.form.get("question", "").strip
 
         if question:
 
             try:
 
-                response = client.responses.create(
+                response = client.responses.create
                     model="gpt-5.6-luna",
 
                     instructions="""
@@ -260,10 +260,10 @@ When appropriate:
 
 Do not make unrealistic promises about profits or guaranteed success.
 Do not claim that something is guaranteed to make money.
-""",
+"""
 
                     input=question
-                )
+                
 
                 answer = response.output_text
 
@@ -273,16 +273,16 @@ Do not claim that something is guaranteed to make money.
             
             
                 
-                )
+                
 
-    return render_template_string(
+    return render_template_string
         PAGE,
         answer=answer
-    )
+    
 
 
-if __name__ == "__main__":
-    app.run(
+if name == "__main__":
+    app.run
         host="0.0.0.0",
-        port=int(os.environ.get("PORT", 5000))
-    )
+        port=int(os.environ.get"PORT", 5000
+    
