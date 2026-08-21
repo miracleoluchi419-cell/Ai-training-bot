@@ -1,6 +1,6 @@
 from flask import Flask, request, render_template_string
 from openai import OpenAI
-import Flask(__name__)
+import Flask(name)
 # Your API key must be stored as an environment variable.
 client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"
 PAGE 
@@ -10,10 +10,8 @@ PAGE
 <title>BusinessAI Copilot</title><style>
  box-sizing: border-box;body margin: 0;
  font-family: Arial, sans-serif;
-background: #f5f7fb;color: #172033;
-header {background: #111827;
-color: white;padding: 22px;
- text-align: center;header h1 {margin: 0;
+background: #f5f7fb;color: #172033;header {background: #111827;
+color: white;padding: 22px; align: center;header h1 {margin: 0;
 font-size: 28px;header p {margin: 8px 0 0;color: #d1d5db;
 container {max-width: 850px;margin: 30px auto;padding: 20px;
  hero background: white; border-radius: 18px; padding: 28px;
@@ -22,11 +20,11 @@ margin-top: 0;font-size: 25px;.tools {
 display: grid;
 grid-template-columns: repeat(2, 1fr);
 gap: 10px;
-margin: 20px 0;tool {
+margin: 20px 0;tool 
 background: #eef2ff;
 padding: 13px;
 border-radius: 10px;
-font-size: 14px;textarea {
+font-size: 14px;textarea 
 width: 100%;
 min-height: 140px;
 padding: 15px;
@@ -50,7 +48,7 @@ line-height: 1.7;white-space: pre-wrap;
 pricing {margin-top: 25px;
 padding: 20px;
 border-radius: 15px;
-background: #fff;pricing h3 {
+background: #fff;pricing h3 
 margin-top: 0;price 
 padding: 12px;
 margin: 8px 0;background: #f9fafb;
