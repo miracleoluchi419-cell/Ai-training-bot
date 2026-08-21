@@ -1,7 +1,7 @@
 from flask import Flask, request, render_template_string
 from openai import OpenAI
 import Flask(name)
-# Your API key must be stored as an environment variable.
+app = Flask(__name__)#w Your API key must be stored as an environment variable.
 client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY"
 PAGE 
 <!DOCTYPE html>
