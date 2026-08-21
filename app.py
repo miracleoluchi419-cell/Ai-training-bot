@@ -17,64 +17,63 @@ PAGE = """
 
     <style>
         * {
-            box-sizing: border-box;
-        }
+            box-sizing: border-box; }
 
         body {
             margin: 0;
             font-family: Arial, sans-serif;
             background: #f5f7fb;
             color: #172033;
-        }
+        
 
         header {
             background: #111827;
             color: white;
             padding: 22px;
             text-align: center;
-        }
+        
 
         header h1 {
             margin: 0;
             font-size: 28px;
-        }
+        
 
         header p {
             margin: 8px 0 0;
             color: #d1d5db;
-        }
+        
 
         .container {
             max-width: 850px;
             margin: 30px auto;
             padding: 20px;
-        }
+        
 
         .hero {
             background: white;
             border-radius: 18px;
             padding: 28px;
             box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-        }
+        
 
         .hero h2 {
             margin-top: 0;
             font-size: 25px;
-        }
+        
 
         .tools {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 10px;
             margin: 20px 0;
-        }
+        
 
         .tool {
             background: #eef2ff;
             padding: 13px;
             border-radius: 10px;
             font-size: 14px;
-        }
+        
 
         textarea {
             width: 100%;
@@ -84,7 +83,7 @@ PAGE = """
             border-radius: 12px;
             font-size: 16px;
             resize: vertical;
-        }
+        
 
         button {
             width: 100%;
@@ -96,11 +95,11 @@ PAGE = """
             color: white;
             font-size: 17px;
             cursor: pointer;
-        }
+        
 
         button:hover {
             background: #2563eb;
-        }
+        
 
         .answer {
             margin-top: 25px;
@@ -109,18 +108,18 @@ PAGE = """
             border-radius: 12px;
             line-height: 1.7;
             white-space: pre-wrap;
-        }
+        
 
         .pricing {
             margin-top: 25px;
             padding: 20px;
             border-radius: 15px;
             background: #fff;
-        }
+        
 
         .pricing h3 {
             margin-top: 0;
-        }
+        
 
         .price {
             padding: 12px;
@@ -136,8 +135,8 @@ PAGE = """
 
             .container {
                 margin: 10px auto;
-            }
-        }
+            
+        
     </style>
 </head>
 
@@ -177,35 +176,35 @@ PAGE = """
 
         </form>
 
-        {% if answer %}
-        <div class="answer">
-            <strong>BusinessAI:</strong>
+    {% if answer %}
+     <div class="answer">
+     <strong>BusinessAI:</strong>
 
-            <br><br>
+ <br><br>
 
-            {{ answer }}
-        </div>
-        {% endif %}
+{{ answer }}
+ </div>
+ {% endif %}
 
-    </div>
+</div>
 
-    <div class="pricing">
+<div class="pricing">
 
-        <h3>Simple pricing model</h3>
+<h3>Simple pricing model</h3>
 
-        <div class="price">
-            <strong>Free</strong> — Try BusinessAI with limited usage
-        </div>
+<div class="price">
+<strong>Free</strong> — Try BusinessAI with limited usage
+</div>
 
-        <div class="price">
+<div class="price">
             <strong>Pro</strong> — More AI usage and advanced business tools
-        </div>
+</div>
 
-        <div class="price">
-            <strong>Business</strong> — Advanced tools for businesses and teams
-        </div>
+<div class="price">
+<strong>Business</strong> — Advanced tools for businesses and teams
+</div>
 
-    </div>
+</div>
 
 </div>
 
@@ -219,18 +218,16 @@ def home():
 
     answer = ""
 
-    if request.method == "POST":
+if request.method == "POST":
 
-        question = request.form.get("question", "").strip
+question = request.form.get("question", "").strip
 
-        if question:
+ if question:
 
-            try:
+try:response = client.responses.create
+ model="gpt-5.6-luna",
 
-                response = client.responses.create
-                    model="gpt-5.6-luna",
-
-                    instructions="""
+instructions="""
 You are BusinessAI Copilot, a professional AI assistant
 for entrepreneurs, small businesses and growing companies.
 
@@ -262,26 +259,23 @@ Do not make unrealistic promises about profits or guaranteed success.
 Do not claim that something is guaranteed to make money.
 """
 
-                    input=question
+input=question
                 
 
-                answer = response.output_text
-
-            except Exception as e:
-    answer = f"BusinessAI error: {e}"
+ answer = response.output_text
+except Exception as e:
+answer = f"BusinessAI error: {e}"
 
             
             
                 
                 
 
-    return render_template_string
-        PAGE,
-        answer=answer
+    return render_template_string PAGE answer=answer
     
 
 
-if name == "__main__":
+ if name == "__main__":
     app.run
         host="0.0.0.0",
         port=int(os.environ.get"PORT", 5000
